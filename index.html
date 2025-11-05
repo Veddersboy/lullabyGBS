@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lullabyGBS – Website & AI Packages</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Archivo Black"', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brandBg: '#050816',
+            brandPink: '#FF4E88',
+            brandPurple: '#6C5CE7',
+            brandBlue: '#1D9BF0',
+            brandCard: '#0B1020',
+          },
+          boxShadow: {
+            neon: '0 0 30px rgba(129, 140, 248, 0.75)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body class="bg-brandBg text-slate-100 font-body">
+
+  <!-- BLACK FRIDAY / HOLIDAY BANNER -->
+  <div class="bg-gradient-to-r from-emerald-400 via-brandPink to-amber-400 text-slate-950">
+    <div class="mx-auto flex max-w-6xl flex-col items-start gap-2 px-4 py-2 text-xs font-semibold sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+      <span class="flex items-center gap-2">
+        <span>🖤🎄</span>
+        <span>Black Friday & Holiday Offer: lock in lullabyGBS website & care plan pricing until <strong>November 28th</strong>.</span>
+      </span>
+      <a
+        href="#quote-tool"
+        class="inline-flex items-center rounded-full border border-slate-900/40 bg-black/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide hover:bg-black/20 sm:text-xs"
+      >
+        Build my holiday quote →
+      </a>
+    </div>
+  </div>
+
+  <!-- Gradient background overlay -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[600px] bg-gradient-to-b from-brandPurple/50 via-brandBg to-brandBg blur-3xl opacity-70"></div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-brandBg/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-2">
+        <div class="h-9 w-9 rounded-2xl bg-gradient-to-br from-brandPink to-brandPurple shadow-neon"></div>
+        <span class="font-display text-lg tracking-wide uppercase">
+          lullabyGBS
+        </span>
+      </div>
+      <nav class="hidden gap-6 text-sm md:flex">
+        <a href="#packages" class="text-slate-300 hover:text-white">Packages</a>
+        <a href="#quote-tool" class="text-slate-300 hover:text-white">Quote Tool</a>
+        <a href="#pricing-chart" class="text-slate-300 hover:text-white">Stats</a>
+      </nav>
+      <a
+        href="#quote-tool"
+        class="rounded-full bg-brandPink px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-slate-950 shadow-lg shadow-brandPink/40 hover:bg-white transition"
+      >
+        Build Quote
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-16 pt-10 md:flex-row md:items-center md:pt-14">
+    <div class="md:w-1/2">
+      <p class="mb-3 inline-flex items-center rounded-full border border-brandPink/40 bg-brandCard/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brandPink">
+        lullabyGBS • Website + AI Automation Studio
+      </p>
+      <h1 class="font-display text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+        Turn your <span class="text-brandPink">website</span> into
+        a <span class="bg-gradient-to-r from-brandPink via-brandBlue to-emerald-400 bg-clip-text text-transparent">24/7 growth engine.</span>
+      </h1>
+      <p class="mt-4 max-w-xl text-sm text-slate-300 sm:text-base">
+        lullabyGBS is your digital partner for modern, conversion-focused websites with AI built in. 
+        We help you look premium online, capture better leads, and stay ahead without adding more to your plate.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3 text-xs text-slate-300">
+        <span class="inline-flex items-center gap-2 rounded-full bg-brandCard/80 px-3 py-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          Realtime quote overview
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full bg-brandCard/80 px-3 py-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+          Care plans, SEO & AI
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full bg-brandCard/80 px-3 py-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-brandPink"></span>
+          Built for busy teams
+        </span>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href="#quote-tool"
+          class="inline-flex items-center justify-center rounded-2xl bg-brandPink px-6 py-3 text-sm font-semibold text-slate-950 shadow-neon hover:bg-white transition"
+        >
+          Build a Live Quote
+        </a>
+        <a
+          href="#packages"
+          class="inline-flex items-center justify-center rounded-2xl border border-slate-700 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-brandPink/70 hover:text-white transition"
+        >
+          Explore Packages
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero stat card -->
+    <div class="mt-10 grid flex-1 gap-4 md:mt-0">
+      <div class="rounded-3xl bg-brandCard/80 p-5 shadow-lg shadow-black/40">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+          Snapshot
+        </h3>
+        <div class="mt-4 grid grid-cols-3 gap-4 text-center text-xs">
+          <div>
+            <div class="font-display text-2xl text-white">$3k</div>
+            <p class="mt-1 text-slate-400">Entry build</p>
+          </div>
+          <div>
+            <div class="font-display text-2xl text-white">$750+</div>
+            <p class="mt-1 text-slate-400">Top care plan / mo</p>
+          </div>
+          <div>
+            <div class="font-display text-2xl text-emerald-400">8</div>
+            <p class="mt-1 text-slate-400">Add-on services</p>
+          </div>
+        </div>
+        <p class="mt-5 text-xs text-slate-300">
+          Start with a clean, fixed website build. Then add only the ongoing support, SEO and automation you actually need as you grow.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES GRID -->
+  <section id="packages" class="border-t border-slate-800/50 bg-gradient-to-b from-brandBg via-[#050818] to-brandBg py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl">Website Builds & Monthly Plans</h2>
+          <p class="mt-2 max-w-xl text-sm text-slate-300">
+            Your website build is a one-time project with a clear scope. Care plans, SEO and AI automation are modular layers you can stack on top, now or later.
+          </p>
+        </div>
+        <span class="rounded-full bg-brandCard/80 px-3 py-1 text-xs font-medium text-slate-300">
+          Website builds • Care plans • SEO • AI
+        </span>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <!-- WEBSITE BUILDS -->
+        <article class="relative flex flex-col rounded-3xl bg-brandCard/80 p-5 shadow-lg shadow-black/40 ring-1 ring-slate-800/70">
+          <div class="mb-3 inline-flex rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-300">
+            Website • Starter
+          </div>
+          <h3 class="font-display text-lg">Starter Site</h3>
+          <p class="mt-2 text-xs text-slate-300">
+            5–7 pages (Home, About, Services, Contact, Blog), mobile-responsive design,
+            basic SEO, contact form & social links.
+          </p>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="font-display text-2xl">$3,000</span>
+            <span class="text-xs text-slate-400">one-time</span>
+          </div>
+          <p class="mt-1 text-[11px] text-slate-400">Ideal for firms that need a sharp, credible online presence fast.</p>
+        </article>
+
+        <article class="relative flex flex-col rounded-3xl bg-brandCard/80 p-5 shadow-lg shadow-black/40 ring-1 ring-slate-800/70">
+          <div class="mb-3 inline-flex rounded-full bg-sky-500/10 px-2 py-1 text-[11px] font-semibold text-sky-300">
+            Website • Business Pro
+          </div>
+          <h3 class="font-display text-lg">Business Pro</h3>
+          <p class="mt-2 text-xs text-slate-300">
+            10–15 pages, custom design, CMS, lead capture forms, blog,
+            and e-commerce-ready (up to ~20 products).
+          </p>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="font-display text-2xl">$4,500</span>
+            <span class="text-xs text-slate-400">one-time</span>
+          </div>
+          <p class="mt-1 text-[11px] text-slate-400">Great for growing teams who want space for case studies, services and content.</p>
+        </article>
+
+        <article class="relative flex flex-col rounded-3xl bg-brandCard/80 p-5 shadow-lg shadow-brandPink/20 ring-1 ring-brandPink/70">
+          <div class="mb-3 inline-flex items-center gap-1 rounded-full bg-brandPink/15 px-2 py-1 text-[11px] font-semibold text-brandPink">
+            <span class="h-1.5 w-1.5 rounded-full bg-brandPink"></span>
+            Website • Enterprise
+          </div>
+          <h3 class="font-display text-lg">Enterprise</h3>
+          <p class="mt-2 text-xs text-slate-300">
+            Unlimited pages, advanced e-commerce, API integrations
+            (CRM, inventory, etc.), and enhanced security.
+          </p>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="font-display text-2xl">$10,000</span>
+            <span class="text-xs text-slate-400">one-time</span>
+          </div>
+          <p class="mt-1 text-[11px] text-slate-400">For teams that treat their website as a core part of operations and sales.</p>
+        </article>
+
+        <!-- MONTHLY PLANS -->
+        <article class="relative flex flex-col rounded-3xl bg-brandCard/80 p-5 shadow-lg shadow-black/40 ring-1 ring-slate-800/70">
+          <div class="mb-3 inline-flex rounded-full bg-violet-500/15 px-2 py-1 text-[11px] font-semibold text-violet-300">
+            Plan • Secure Site
+          </div>
+          <h3 class="font-display text-lg">Secure Site</h3>
+          <p class="mt-2 text-xs text-slate-300">
+            Weekly backups, core/plugin updates, security monitoring & firewall,
+            plus 1 hour of content/gallery updates.
+          </p>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="font-display text-2xl">$175</span>
+            <span class="text-xs text-slate-400">/ month</span>
+          </div>
+          <p class="mt-1 text-[11px] text-emerald-300">
+            Includes an AI content assistant to keep your key pages fresh.
+          </p>
+        </article>
+
+        <!-- GROWTH ENGINE – HOLIDAY DEAL LOOK -->
+        <article class="relative flex flex-col rounded-3xl bg-gradient-to-br from-emerald-500/20 via-brandCard to-brandPink/25 p-5 shadow-neon ring-1 ring-emerald-400/80">
+          <div class="mb-2 flex items-center justify-between">
+            <div class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-1 text-[11px] font-semibold text-emerald-200">
+              🎄 Black Friday • Holiday Deal
+            </div>
+            <span class="rounded-full bg-black/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-200">
+              Most Popular
+            </span>
+          </div>
+          <div class="mb-1 inline-flex rounded-full bg-fuchsia-500/20 px-2 py-1 text-[11px] font-semibold text-fuchsia-200">
+            Plan • Growth Engine
+          </div>
+          <h3 class="font-display text-lg">Growth Engine</h3>
+          <p class="mt-2 text-xs text-slate-100">
+            Daily backups, uptime monitoring, monthly analytics and seasonal promo updates — 
+            ideal for active marketing and campaigns.
+          </p>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="font-display text-2xl">$400</span>
+            <span class="text-xs text-slate-100">/ month</span>
+          </div>
+          <p class="mt-1 text-[11px] text-emerald-200">
+            Adds an AI quote-qualifier chatbot so visitors are filtered and warmed up before your team steps in.
+          </p>
+        </article>
+
+        <article class="relative flex flex-col rounded-3xl bg-gradient-to-br from-brandPurple/30 via-brandCard to-brandPink/20 p-5 shadow-neon ring-1 ring-brandPurple/70">
+          <div class="mb-3 inline-flex rounded-full bg-black/25 px-2 py-1 text-[11px] font-semibold text-amber-300">
+            Plan • Automated Hub
+          </div>
+          <h3 class="font-display text-lg">Automated Hub</h3>
+          <p class="mt-2 text-xs text-slate-200">
+            Real-time backups, all Growth Engine features, staging site for testing,
+            priority support & 5 hours of updates.
+          </p>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="font-display text-2xl">$750+</span>
+            <span class="text-xs text-slate-200">/ month</span>
+          </div>
+          <p class="mt-1 text-[11px] text-emerald-200">
+            Includes AI lead scoring and automated follow-ups so your sales time is spent on the right opportunities.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE TOOL -->
+  <section id="quote-tool" class="border-t border-slate-800/70 bg-brandBg py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl">Client Quote Overview</h2>
+          <p class="mt-2 max-w-xl text-sm text-slate-300">
+            Build a quick picture of what you’re proposing for a client. Choose the website build, 
+            then tick the services you recommend — the summary on the right updates automatically.
+          </p>
+        </div>
+        <p class="text-xs text-slate-400">
+          Perfect for live calls, screenshares and internal pricing discussions.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.4fr),minmax(0,1fr)]">
+        <!-- Left: Form -->
+        <div class="rounded-3xl bg-brandCard/90 p-6 shadow-lg shadow-black/40 ring-1 ring-slate-800/70">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="text-xs font-medium text-slate-300">Client Name</label>
+              <input
+                id="clientName"
+                type="text"
+                placeholder="Acme Design-Build"
+                class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brandPink focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="text-xs font-medium text-slate-300">Project</label>
+              <input
+                id="projectName"
+                type="text"
+                placeholder="New website + automation"
+                class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brandPink focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Core Package -->
+          <div class="mt-6 border-t border-slate-700 pt-5">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+              Website Build
+            </h3>
+
+            <div class="mt-3 grid gap-4 md:grid-cols-[minmax(0,1.6fr)]">
+              <div>
+                <label for="corePackageSelect" class="text-xs font-medium text-slate-300">
+                  Select Package
+                </label>
+                <select
+                  id="corePackageSelect"
+                  class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 focus:border-brandPink focus:outline-none"
+                >
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div class="mt-6 border-t border-slate-700 pt-5">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+              Plans & Services
+            </h3>
+            <p class="mt-1 text-xs text-slate-400">
+              Layer in care plans, SEO, branding, e-commerce and AI so the quote matches what the client actually needs.
+            </p>
+
+            <div id="addonsList" class="mt-4 grid gap-3 md:grid-cols-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Summary -->
+        <div class="flex flex-col gap-4">
+          <div class="rounded-3xl bg-gradient-to-br from-brandPurple/40 via-brandCard to-brandPink/30 p-6 shadow-neon">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-200">
+              Quote Summary
+            </h3>
+
+            <div class="mt-4 space-y-3 text-xs text-slate-200">
+              <p>
+                <span class="text-slate-400">Client:</span>
+                <span id="summaryClient" class="font-medium">–</span>
+              </p>
+              <p>
+                <span class="text-slate-400">Project:</span>
+                <span id="summaryProject" class="font-medium">–</span>
+              </p>
+              <p>
+                <span class="text-slate-400">Website Package:</span>
+                <span id="summaryPackage" class="font-medium">None selected</span>
+              </p>
+              <p>
+                <span class="text-slate-400">Plans & Add-ons:</span>
+                <span id="summaryAddons" class="font-medium">None selected</span>
+              </p>
+            </div>
+
+            <div class="mt-5 grid gap-3 rounded-2xl bg-black/30 p-4 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">Initial (build + one-time)</span>
+                <span id="totalOneTime" class="font-display text-xl">$0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">Monthly (plans, SEO & AI)</span>
+                <span id="totalMonthly" class="font-display text-xl">$0</span>
+              </div>
+            </div>
+
+            <p class="mt-4 text-[11px] text-slate-200">
+              
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-brandCard/90 p-5 text-xs text-slate-300">
+            <p class="font-semibold text-slate-100">Built into the lullabyGBS process</p>
+            <p class="mt-2">
+              We use this same structure internally when scoping new work. It keeps projects transparent, 
+              avoids surprise line items, and makes it easy to grow the engagement over time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS / CHART -->
+  <section id="pricing-chart" class="border-t border-slate-800/70 bg-brandBg py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl">Initial Build Cost Snapshot</h2>
+          <p class="mt-2 max-w-xl text-sm text-slate-300">
+            A quick visual of your three core website tiers. Use this to position each option before you talk through care plans and automation.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-brandCard/90 p-5 shadow-lg shadow-black/40 ring-1 ring-slate-800/70">
+        <canvas id="yearOneChart" height="120"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-800/70 bg-brandBg py-6 text-center text-xs text-slate-500">
+    lullabyGBS · Websites, care plans & AI for teams that want a calmer, more effective digital presence.
+  </footer>
+
+  <!-- JS LOGIC -->
+  <script>
+    // ------- Website build packages (core) -------
+    const packages = [
+      {
+        id: 'WEB-STARTER',
+        name: 'Starter Site',
+        oneTime: 3000,
+        monthly: 0,
+      },
+      {
+        id: 'WEB-BIZPRO',
+        name: 'Business Pro',
+        oneTime: 4500,
+        monthly: 0,
+      },
+      {
+        id: 'WEB-ENTERPRISE',
+        name: 'Enterprise',
+        oneTime: 10000,
+        monthly: 0,
+      },
+    ];
+
+    // ------- Plans + services (add-ons) -------
+    const addons = [
+      // Monthly care / AI plans
+      {
+        id: 'PLAN-SECURE',
+        name: 'Secure Site Plan',
+        oneTime: 0,
+        monthly: 175,
+        description: 'Weekly backups, updates, security monitoring & firewall, plus 1 hour of updates. Includes AI Content Assistant.',
+      },
+      {
+        id: 'PLAN-GROWTH',
+        name: 'Growth Engine Plan',
+        oneTime: 0,
+        monthly: 400,
+        description: 'Daily backups, uptime monitoring, reports & seasonal promos. Includes AI quote-qualifier chatbot.',
+      },
+      {
+        id: 'PLAN-AHUB',
+        name: 'Automated Hub Plan',
+        oneTime: 0,
+        monthly: 750,
+        description: 'Real-time backups, staging, priority support & 5 hours of updates. Includes AI lead scoring & follow-ups.',
+      },
+      // One-time services
+      {
+        id: 'ADD-SEO-QUICK',
+        name: '“Quick-Start” SEO',
+        oneTime: 500,
+        monthly: 0,
+        description: 'Foundational SEO setup: keyword research, GA setup, sitemap submission & on-page optimization.',
+      },
+      {
+        id: 'ADD-SEO-ONGOING',
+        name: 'Ongoing SEO (from $400/mo)',
+        oneTime: 0,
+        monthly: 400,
+        description: 'Monthly SEO to grow rankings. Calculator uses starter tier ($400/mo); actual scope can scale higher.',
+      },
+      {
+        id: 'ADD-BRAND',
+        name: 'Logo & Brand Identity',
+        oneTime: 1200,
+        monthly: 0,
+        description: 'Logo design, color palette & font system to align your new site with a cohesive brand.',
+      },
+      {
+        id: 'ADD-ECOM',
+        name: 'Advanced E-commerce Setup',
+        oneTime: 1500,
+        monthly: 0,
+        description: 'Adds full e-commerce (payments, shipping rules, up to ~50 products) on top of Starter/Business Pro.',
+      },
+      {
+        id: 'ADD-COPY',
+        name: 'Copywriting Package (5 pages)',
+        oneTime: 900,
+        monthly: 0,
+        description: 'SEO-friendly copy for 5 key pages (e.g., Home, About, 3 Service pages).',
+      },
+    ];
+
+    const currency = (n) =>
+      n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+    // ------- Populate selects & checklist -------
+    const coreSelect = document.getElementById('corePackageSelect');
+    const addonsList = document.getElementById('addonsList');
+
+    packages.forEach((pkg, idx) => {
+      const opt = document.createElement('option');
+      opt.value = pkg.id;
+      opt.textContent = pkg.name + ` (${currency(pkg.oneTime)})`;
+      if (idx === 0) opt.selected = true;
+      coreSelect.appendChild(opt);
+    });
+
+    addons.forEach((addon) => {
+      const wrap = document.createElement('label');
+      wrap.className =
+        'flex cursor-pointer flex-col rounded-2xl border border-slate-700 bg-slate-950/60 px-3 py-3 text-xs hover:border-brandPink/70 transition';
+
+      wrap.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2">
+            <input
+              type="checkbox"
+              class="mt-1 h-4 w-4 rounded border-slate-600 bg-slate-900 text-brandPink focus:ring-brandPink"
+              value="${addon.id}"
+            />
+            <div>
+              <p class="font-semibold text-slate-100">${addon.name}</p>
+              <p class="mt-1 text-[11px] text-slate-400">${addon.description}</p>
+            </div>
+          </div>
+          <div class="text-right text-[11px] text-slate-300 whitespace-nowrap">
+            <p>${currency(addon.oneTime)} one-time</p>
+            <p>${currency(addon.monthly)} / month</p>
+          </div>
+        </div>
+      `;
+      addonsList.appendChild(wrap);
+    });
+
+    // ------- Summary + totals logic -------
+    const summaryClientEl = document.getElementById('summaryClient');
+    const summaryProjectEl = document.getElementById('summaryProject');
+    const summaryPackageEl = document.getElementById('summaryPackage');
+    const summaryAddonsEl = document.getElementById('summaryAddons');
+    const totalOneTimeEl = document.getElementById('totalOneTime');
+    const totalMonthlyEl = document.getElementById('totalMonthly');
+    const clientNameInput = document.getElementById('clientName');
+    const projectNameInput = document.getElementById('projectName');
+
+    function getSelectedCore() {
+      const id = coreSelect.value;
+      return packages.find((p) => p.id === id);
+    }
+
+    function getSelectedAddons() {
+      const checks = addonsList.querySelectorAll('input[type="checkbox"]');
+      const selectedIds = Array.from(checks)
+        .filter((c) => c.checked)
+        .map((c) => c.value);
+      return addons.filter((a) => selectedIds.includes(a.id));
+    }
+
+    function updateQuote() {
+      const core = getSelectedCore();
+      const selectedAddons = getSelectedAddons();
+
+      const coreOne = core ? core.oneTime : 0;
+      const coreMonth = core ? core.monthly : 0;
+
+      const addonsOne = selectedAddons.reduce((sum, a) => sum + a.oneTime, 0);
+      const addonsMonth = selectedAddons.reduce((sum, a) => sum + a.monthly, 0);
+
+      const totalOne = coreOne + addonsOne;
+      const totalMonth = coreMonth + addonsMonth;
+
+      // Update summary text
+      summaryClientEl.textContent = clientNameInput.value || 'Not specified';
+      summaryProjectEl.textContent = projectNameInput.value || 'Not specified';
+      summaryPackageEl.textContent = core ? core.name : 'None selected';
+      summaryAddonsEl.textContent =
+        selectedAddons.length > 0
+          ? selectedAddons.map((a) => a.name).join(', ')
+          : 'None selected';
+
+      // Update totals
+      totalOneTimeEl.textContent = currency(totalOne);
+      totalMonthlyEl.textContent = currency(totalMonth);
+    }
+
+    coreSelect.addEventListener('change', updateQuote);
+    addonsList.addEventListener('change', updateQuote);
+    clientNameInput.addEventListener('input', updateQuote);
+    projectNameInput.addEventListener('input', updateQuote);
+
+    // ------- Chart.js for initial build-only cost -------
+    const ctx = document.getElementById('yearOneChart').getContext('2d');
+    const labels = packages.map((p) => p.name);
+    const buildValues = packages.map((p) => p.oneTime); // build-only
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Initial Build Cost (USD)',
+            data: buildValues,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: {
+              color: '#cbd5f5',
+            },
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => currency(ctx.parsed.y),
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: { color: '#9ca3af', font: { size: 10 } },
+            grid: { color: 'rgba(148, 163, 184, 0.2)' },
+          },
+          y: {
+            ticks: {
+              color: '#9ca3af',
+              callback: (value) =>
+                value.toLocaleString('en-US', { maximumFractionDigits: 0 }),
+            },
+            grid: { color: 'rgba(148, 163, 184, 0.2)' },
+          },
+        },
+      },
+    });
+
+    // Initial state
+    updateQuote();
+  </script>
+</body>
+</html>
